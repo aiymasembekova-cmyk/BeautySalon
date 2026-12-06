@@ -1,11 +1,15 @@
 
 <?php
-// Сессияны тексеру және бастау
+// Сессияны бастау
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Қолданушы жүйеге кірген бе?
 $isLoggedIn = isset($_SESSION['user_id']);
+
+// Қолданушы администратор ма?
+$isAdmin = isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
 ?>
 
 <header>
@@ -28,6 +32,11 @@ $isLoggedIn = isset($_SESSION['user_id']);
         </span>
 
         <a href="booking.php">Жазылу</a>
+
+        <?php if ($isAdmin): ?>
+            <a href="admin.php">Админ панелі</a>
+            <a href="manage_bookings.php">Жазылымдарды басқару</a>
+        <?php endif; ?>
 
         <a href="logout.php">Шығу</a>
 

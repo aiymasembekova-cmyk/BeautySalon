@@ -1,5 +1,21 @@
 
 <?php
+// Сессияны бастау
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Тек администраторға рұқсат беру
+if (
+    !isset($_SESSION['user_id']) ||
+    !isset($_SESSION['role']) ||
+    $_SESSION['role'] !== 'admin'
+) {
+    header('Location: login.php');
+    exit;
+}
+
+// Дерекқорға қосылу
 require_once 'db.php';
 
 $id = $_GET['id'] ?? null;

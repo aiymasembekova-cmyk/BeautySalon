@@ -1,6 +1,22 @@
 
 <?php
-require_once 'db.php';
+// Сессияны бастау
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// Қолданушы жүйеге кірген бе және администратор ма?
+if (
+    !isset($_SESSION['user_id']) ||
+    !isset($_SESSION['role']) ||
+    $_SESSION['role'] !== 'admin'
+) {
+    header('Location: login.php');
+    exit;
+}
+
+// Дерекқорға қосылу
+require_once 'includes/db.php';
 
 // 1. Іздеу және сүзгі мәндерін алу
 $search = trim($_GET['search'] ?? '');
